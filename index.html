@@ -2355,6 +2355,16 @@ footer {
         </div>
         <div class="active-tick">✓</div>
       </div>
+
+      <!-- ماب Aimbot ESP Live Map (جديد) -->
+      <div class="map-select-card" data-map="aimbot">
+        <img src="images/aimbot_esp.png" alt="Aimbot ESP Live Map" loading="lazy" decoding="async">
+        <div class="map-name-overlay">
+          <span class="map-name-title">Aimbot ESP Live Map</span>
+          <span class="map-platform-tag">💻 PC & 📱 Mobile</span>
+        </div>
+        <div class="active-tick">✓</div>
+      </div>
     </div>
 
     <!-- الخطوة 2: اختيار المنصة والنوع -->
@@ -2993,6 +3003,39 @@ var SCRIPTS_DB = {
           en: "BETA mobile version of Respect PvP for Delta & Fluxus executors."
         },
         code: 'loadstring(game:HttpGet("https://pastefy.app/FiE5EpxX/raw"))()',
+        channel: "https://discord.com/channels/1511777552614559764/1557856245518565436"
+      }
+    }
+  },
+
+  // 9. ماب Aimbot ESP Live Map (جديد)
+  aimbot: {
+    name: "Aimbot ESP Live Map",
+    image: "images/aimbot_esp.png",
+    mobileImage: null,
+    hasRoles: false,
+    hasMobile: true,
+    pc: {
+      default: {
+        title: "Aimbot ESP Live Map (PC)",
+        tag: "Aimbot ESP • PC",
+        desc: {
+          ar: "سكربت AIMBOT مع ESP حي للخريطة الجديدة — استهداف تلقائي وإظهار اللاعبين عبر الجدران.",
+          en: "Aimbot ESP live map script for PC — auto-aim and wallhack ESP."
+        },
+        code: 'loadstring(game:HttpGet("https://pastefy.app/KjY0Lwvm/raw"))()',
+        channel: "https://discord.com/channels/1511777552614559764/1544726157843497022"
+      }
+    },
+    mobile: {
+      default: {
+        title: "Aimbot ESP Live Map (Mobile)",
+        tag: "Aimbot ESP • Mobile",
+        desc: {
+          ar: "نسخة الجوال من سكربت AIMBOT ESP للخريطة الجديدة — دقة استهداف و ESP حي.",
+          en: "Mobile version of Aimbot ESP live map script — aim assist and live ESP."
+        },
+        code: 'loadstring(game:HttpGet("https://pastefy.app/fZAFJ5YR/raw"))()',
         channel: "https://discord.com/channels/1511777552614559764/1557856245518565436"
       }
     }
