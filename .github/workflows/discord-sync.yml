@@ -2,7 +2,7 @@ name: Sync Discord Stats
 
 on:
   schedule:
-    # كل 5 دقائق — يحدّث أرقام أعضاء الديسكورد على الموقع
+    # كل 5 دقائق — يحدّث أرقام أعضاء الديسكورد + ملفات الفريق (الاسم/اليوزر/الصورة) على الموقع
     - cron: '*/5 * * * *'
   workflow_dispatch: {}
 
@@ -36,14 +36,53 @@ jobs:
             --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{total:$total, online:$online, updatedAt:$ts}' > data/discord.json
 
+      - name: Fetch Discord team profiles
+        run: |
+          mkdir -p data
+          # Snow, Youssef, Tarek, Saikou, Omar, Player Eslam
+          IDS="1490673056128041142 1279506917554917427 878199882039586826 1197283665403711719 1415134471816085726 1170440178163269645"
+          OLD='{}'
+          if [ -f data/team.json ]; then
+            OLD=$(jq -c '.users // {}' data/team.json 2>/dev/null || echo '{}')
+          fi
+          USERS="$OLD"
+          OK=0
+          for ID in $IDS; do
+            RESP=$(curl -s --max-time 20 "https://japi.rest/discord/v1/user/$ID" || true)
+            if echo "$RESP" | jq -e '.data.id' >/dev/null 2>&1; then
+              TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+              USERS=$(echo "$USERS" | jq -c --argjson r "$RESP" --arg ts "$TS" '
+                ($r.data) as $d |
+                . + {($d.id): {
+                  id: $d.id,
+                  username: ($d.username // ""),
+                  global_name: ($d.global_name // ""),
+                  display_name: (($d.global_name // "") | if . == "" then ($d.username // "") else . end),
+                  avatar: ($d.avatar // ""),
+                  banner_color: ($d.banner_color // ""),
+                  avatar_url: (if ($d.avatar // "") == "" then "" else "https://cdn.discordapp.com/avatars/\($d.id)/\($d.avatar).webp?size=256" end),
+                  updatedAt: $ts
+                }}')
+              OK=$((OK+1))
+            fi
+          done
+          if [ "$OK" -gt 0 ]; then
+            jq -n --argjson users "$USERS" --arg ts "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{updatedAt:$ts, users:$users}' > data/team.json
+            echo "Updated $OK team profiles"
+          else
+            echo "No team profiles received — keeping existing data/team.json"
+          fi
+
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet data/discord.json; then
+          if [ -z "$(git status --porcelain data/discord.json data/team.json)" ]; then
             echo "No changes"
           else
             git add data/discord.json
-            git commit -m "chore: sync discord stats ($(date -u +%H:%M))"
+            [ -f data/team.json ] && git add data/team.json
+            git commit -m "chore: sync discord stats & team profiles ($(date -u +%H:%M))"
+            git pull --rebase origin main || true
             git push
           fi
