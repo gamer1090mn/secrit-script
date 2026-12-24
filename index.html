@@ -2140,6 +2140,243 @@ footer {
   .tilt-zone .script-showcase-card { transform: none !important; }
 }
 
+/* ========================================================
+   SECRIT SCRIPT v4.0 — "NEBULA" — ترقية بصرية وحركية شاملة
+   طبقة تحسينات فوق التصميم الأساسي (بدون تغيير أي منطق JS)
+   ======================================================== */
+
+/* 0) أساسيات: تحديد النص + سكرول بار مخصص */
+::selection { background: rgba(56, 189, 248, 0.35); color: #fff; }
+html { scrollbar-color: rgba(56, 189, 248, 0.55) #070b18; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #070b18; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #0284c7, #6366f1); border-radius: 99px; border: 2px solid #070b18; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #38bdf8, #818cf8); }
+
+/* 1) خلفية النيبولا: كرات أورورا + شبكة أفقية متحركة + فينييت + حبيبات فيلم */
+.v4-aurora { position: fixed; inset: 0; z-index: -3; pointer-events: none; overflow: hidden; transform: translate3d(0, calc(var(--v4-scroll, 0) * -0.06px), 0); }
+.v4-orb { position: absolute; border-radius: 50%; filter: blur(72px); opacity: 0.55; will-change: transform; }
+.v4-orb-1 { width: 560px; height: 560px; top: -180px; left: -140px; background: radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.55), rgba(56, 189, 248, 0) 68%); animation: v4Orb1 24s ease-in-out infinite alternate; }
+.v4-orb-2 { width: 640px; height: 640px; top: 12%; right: -220px; background: radial-gradient(circle at 55% 45%, rgba(139, 92, 246, 0.5), rgba(139, 92, 246, 0) 68%); animation: v4Orb2 30s ease-in-out infinite alternate; }
+.v4-orb-3 { width: 520px; height: 520px; bottom: -200px; left: 28%; background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.38), rgba(34, 211, 238, 0) 68%); animation: v4Orb3 27s ease-in-out infinite alternate; }
+@keyframes v4Orb1 { 0% { transform: translate3d(0, 0, 0) scale(1); } 100% { transform: translate3d(90px, 70px, 0) scale(1.15); } }
+@keyframes v4Orb2 { 0% { transform: translate3d(0, 0, 0) scale(1.05); } 100% { transform: translate3d(-110px, 90px, 0) scale(0.92); } }
+@keyframes v4Orb3 { 0% { transform: translate3d(0, 0, 0) scale(0.95); } 100% { transform: translate3d(70px, -80px, 0) scale(1.12); } }
+
+.v4-grid-floor { position: fixed; left: -10vw; right: -10vw; bottom: -12vh; height: 46vh; z-index: -2; pointer-events: none; overflow: hidden; perspective: 380px; opacity: 0.5; -webkit-mask-image: linear-gradient(to top, #000 12%, transparent 92%); mask-image: linear-gradient(to top, #000 12%, transparent 92%); }
+.v4-grid-floor::before { content: ""; position: absolute; left: -40%; right: -40%; top: -20%; bottom: -140%; background-image: linear-gradient(rgba(56, 189, 248, 0.26) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1.5px, transparent 1.5px); background-size: 58px 58px; transform-origin: 50% 100%; animation: v4GridMove 2.6s linear infinite; will-change: transform; }
+@keyframes v4GridMove { from { transform: rotateX(64deg) translateY(0); } to { transform: rotateX(64deg) translateY(58px); } }
+
+.v4-vignette { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 50% 0%, transparent 42%, rgba(2, 4, 12, 0.6) 100%); }
+
+.v4-noise { position: fixed; inset: 0; z-index: 9990; pointer-events: none; opacity: 0.03; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.v4-cursor-glow { position: fixed; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; z-index: 9991; opacity: 0; transition: opacity 0.4s ease; background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, rgba(99, 102, 241, 0.06) 35%, transparent 62%); mix-blend-mode: screen; will-change: transform; }
+
+/* 2) الهيدر: شريط ضوئي سفلي + انكماش عند التمرير + لمعان الشعار */
+.header-nav { transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+.header-nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), rgba(139, 92, 246, 0.85), transparent); opacity: 0.75; pointer-events: none; }
+.nav-inner { transition: padding 0.3s var(--ease); }
+.header-nav.scrolled { background: rgba(4, 7, 18, 0.92); box-shadow: 0 14px 40px -18px rgba(0, 0, 0, 0.9), 0 0 34px -14px rgba(56, 189, 248, 0.4); }
+.header-nav.scrolled .nav-inner { padding-top: 7px; padding-bottom: 7px; }
+.brand-text { background: linear-gradient(110deg, #ffffff 20%, #7dd3fc 40%, #c4b5fd 56%, #ffffff 78%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: v4BrandShimmer 6s linear infinite; }
+@keyframes v4BrandShimmer { 0% { background-position: 220% 0; } 100% { background-position: -220% 0; } }
+.discord-live-pill { position: relative; background: linear-gradient(135deg, rgba(88, 101, 242, 0.2), rgba(56, 189, 248, 0.1)); border-color: rgba(129, 140, 248, 0.45); box-shadow: 0 0 22px -8px rgba(88, 101, 242, 0.6); }
+.dot-online { position: relative; }
+.dot-online::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid rgba(34, 197, 94, 0.6); animation: v4Radar 2s ease-out infinite; }
+@keyframes v4Radar { 0% { transform: scale(0.55); opacity: 0.95; } 100% { transform: scale(1.9); opacity: 0; } }
+
+/* 3) الهيرو: عنوان متدرج متحرك + هالة + أزرار CTA + شرائح مميزات */
+.hero-clean { padding: 54px 20px 30px; }
+.hero-aura { position: absolute; inset: -70px 0 auto 0; height: 420px; pointer-events: none; z-index: -1; }
+.hero-aura::before { content: ""; position: absolute; left: 50%; top: 6px; width: min(820px, 94vw); height: 330px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(56, 189, 248, 0.22), rgba(88, 101, 242, 0.13) 48%, transparent 74%); filter: blur(12px); animation: v4AuraPulse 7s ease-in-out infinite alternate; }
+.hero-aura::after { content: ""; position: absolute; left: 50%; top: 34px; width: min(480px, 82vw); height: 230px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(139, 92, 246, 0.26), transparent 72%); filter: blur(28px); animation: v4AuraPulse 9s ease-in-out -3s infinite alternate-reverse; }
+@keyframes v4AuraPulse { from { opacity: 0.65; } to { opacity: 1; } }
+
+.hero-clean .glitch-title { display: block !important; font-size: clamp(2.8rem, 7.6vw, 5.1rem); letter-spacing: -0.045em; background: linear-gradient(100deg, #ffffff 0%, #e0f2fe 22%, #7dd3fc 42%, #a78bfa 60%, #ffffff 82%); background-size: 210% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 0 36px rgba(56, 189, 248, 0.42)) drop-shadow(0 8px 28px rgba(88, 101, 242, 0.28)); animation: v4TitlePan 8s ease-in-out infinite alternate, heroEnter 0.65s var(--ease) 0.16s backwards; padding-bottom: 0.06em; }
+@keyframes v4TitlePan { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+
+.hero-badge { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(139, 92, 246, 0.14)); border-color: rgba(125, 211, 252, 0.4); box-shadow: 0 0 26px -6px rgba(56, 189, 248, 0.5), inset 0 0 18px rgba(56, 189, 248, 0.08); letter-spacing: 0.18em; }
+.hero-badge::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%); transform: translateX(-130%); animation: v4BadgeSweep 4.4s ease-in-out infinite; pointer-events: none; }
+@keyframes v4BadgeSweep { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+
+.hero-subtitle-clean { font-size: 1.12rem; color: #cbd5e1; margin-top: 14px; text-shadow: 0 2px 18px rgba(56, 189, 248, 0.2); }
+
+.hero-cta-row { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 26px; animation: heroEnter 0.65s var(--ease) 0.4s backwards; }
+.hero-cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 28px; border-radius: 14px; font-weight: 900; font-size: 1rem; line-height: 1.3; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), background 0.25s ease, border-color 0.25s ease; }
+.hero-cta-primary { color: #03131f; background: linear-gradient(135deg, #38bdf8, #22d3ee 46%, #818cf8 115%); box-shadow: 0 12px 34px -10px rgba(56, 189, 248, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+.hero-cta-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); transform: translateX(-140%); animation: v4BtnShine 3.6s ease-in-out infinite; pointer-events: none; }
+@keyframes v4BtnShine { 0%, 58% { transform: translateX(-140%); } 100% { transform: translateX(140%); } }
+.hero-cta-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 46px -10px rgba(56, 189, 248, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+.hero-cta-ghost { color: #e0e7ff; background: rgba(88, 101, 242, 0.16); border: 1px solid rgba(129, 140, 248, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.hero-cta-ghost:hover { transform: translateY(-3px) scale(1.03); background: rgba(88, 101, 242, 0.34); border-color: rgba(165, 180, 252, 0.85); box-shadow: 0 14px 36px -12px rgba(88, 101, 242, 0.75); }
+
+.hero-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; animation: heroEnter 0.65s var(--ease) 0.52s backwards; }
+.hero-chip { display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 700; color: #cbd5e1; padding: 7px 14px; border-radius: 99px; background: rgba(10, 16, 34, 0.55); border: 1px solid rgba(125, 211, 252, 0.16); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease); }
+.hero-chip:hover { border-color: rgba(125, 211, 252, 0.55); color: #ffffff; transform: translateY(-2px); }
+.hero-chip i { font-style: normal; }
+
+/* 4) الشريط الحي: زجاج + نبضة رادار + أرقام متدرجة */
+.discord-live-strip { background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(88, 101, 242, 0.13) 50%, rgba(139, 92, 246, 0.11)); border-color: rgba(125, 211, 252, 0.24); box-shadow: 0 20px 48px -24px rgba(0, 0, 0, 0.85), 0 0 44px -20px rgba(56, 189, 248, 0.45); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.live-strip-dot { position: relative; }
+.live-strip-dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid rgba(34, 197, 94, 0.55); animation: v4Radar 2s ease-out infinite; }
+.lv-num { background: linear-gradient(180deg, #ffffff 30%, #7dd3fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; text-shadow: none; filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35)); transition: filter 0.35s ease; }
+.lv-num.flash { text-shadow: none; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.95)) brightness(1.25); }
+.lv-item:hover .lv-lbl { color: #bae6fd; }
+
+/* 5) الحاوية الرئيسية + الخطوات */
+.nav-steps-container { background: linear-gradient(180deg, rgba(12, 18, 38, 0.88), rgba(8, 12, 26, 0.93)); border-color: rgba(125, 211, 252, 0.17); box-shadow: 0 32px 74px -32px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 70px -34px rgba(56, 189, 248, 0.4); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.step-number { background: linear-gradient(135deg, #38bdf8, #818cf8); color: #041324; box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.13), 0 0 18px rgba(56, 189, 248, 0.55); }
+.step-title { text-shadow: 0 2px 18px rgba(56, 189, 248, 0.2); }
+
+/* 6) كروت المابات: إطار متدرج + لمعان + رفع ثلاثي الإحساس + دخول متتالي */
+.map-select-card { height: 132px; border-radius: 16px; border: 1.5px solid transparent; background: linear-gradient(#0a0e1c, #0a0e1c) padding-box, linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(88, 101, 242, 0.14) 55%, rgba(125, 211, 252, 0.24)) border-box; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.04); transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), background 0.3s ease; }
+.map-select-card img { transition: transform 0.6s var(--ease), filter 0.5s ease; }
+.map-name-overlay { background: linear-gradient(180deg, rgba(4, 6, 15, 0.05) 0%, rgba(4, 6, 15, 0.55) 55%, rgba(4, 6, 15, 0.94) 100%); z-index: 2; }
+.map-name-title { font-size: 0.92rem; letter-spacing: -0.01em; }
+.map-platform-tag { color: #bae6fd; opacity: 0.92; }
+.map-select-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.22) 50%, transparent 68%); transform: translateX(-130%) skewX(-8deg); transition: transform 0.85s var(--ease); }
+.map-select-card:hover { transform: translateY(-5px) scale(1.015); background: linear-gradient(#0b1020, #0b1020) padding-box, linear-gradient(135deg, #38bdf8, #818cf8 50%, #22d3ee) border-box; box-shadow: 0 22px 42px -18px rgba(0, 0, 0, 0.9), 0 0 32px -6px rgba(56, 189, 248, 0.45); }
+.map-select-card:hover img { transform: scale(1.12); filter: saturate(1.15) brightness(1.06); }
+.map-select-card:hover::after { transform: translateX(130%) skewX(-8deg); }
+.map-select-card.active { border-color: transparent; background: linear-gradient(#0b1122, #0b1122) padding-box, linear-gradient(135deg, #38bdf8, #818cf8 52%, #22d3ee) border-box; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 0 30px rgba(56, 189, 248, 0.45), 0 20px 38px -18px rgba(0, 0, 0, 0.85); }
+.map-select-card .active-tick { width: 24px; height: 24px; top: 9px; background: linear-gradient(135deg, #38bdf8, #818cf8); box-shadow: 0 0 0 3px rgba(6, 10, 22, 0.55), 0 0 16px rgba(56, 189, 248, 0.85); z-index: 4; }
+[dir="rtl"] .map-select-card .active-tick { left: 9px; right: auto; }
+.map-select-card.active .active-tick { animation: v4TickPop 0.35s var(--ease) both; }
+@keyframes v4TickPop { from { transform: scale(0) rotate(-90deg); opacity: 0; } to { transform: scale(1) rotate(0deg); opacity: 1; } }
+
+@keyframes v4CardIn { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+.nav-steps-container.rv-in .map-select-card { animation: v4CardIn 0.65s var(--ease) backwards; }
+.nav-steps-container.rv-in .map-select-card:nth-child(1) { animation-delay: 0.05s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(2) { animation-delay: 0.09s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(3) { animation-delay: 0.13s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(4) { animation-delay: 0.17s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(5) { animation-delay: 0.21s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(6) { animation-delay: 0.25s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(7) { animation-delay: 0.29s; }
+.nav-steps-container.rv-in .map-select-card:nth-child(8) { animation-delay: 0.33s; }
+
+/* 7) أزرار المنصة والرول */
+.platform-choice-btn { border-radius: 14px; background: rgba(10, 16, 34, 0.62); border-color: rgba(125, 211, 252, 0.16); transition: transform 0.22s var(--ease), background 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease; }
+.platform-choice-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.6); }
+.platform-choice-btn.active { background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(99, 102, 241, 0.3)); border-color: rgba(125, 211, 252, 0.75); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22), 0 12px 28px -12px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12); }
+.sub-role-btn.active { background: linear-gradient(135deg, #38bdf8, #818cf8); box-shadow: 0 8px 20px -8px rgba(56, 189, 248, 0.7); }
+
+/* 8) كرت السكربت: إطار هولو أقوى + لمعان يتبع المؤشر + شل كود بطرفية + Ken Burns */
+.holo-wrap { box-shadow: 0 32px 72px -30px rgba(0, 0, 0, 0.9), 0 0 48px -14px rgba(56, 189, 248, 0.38), 0 0 96px -44px rgba(139, 92, 246, 0.55); }
+.holo-wrap::before { background: conic-gradient(from 0deg, rgba(56, 189, 248, 0) 0deg, rgba(56, 189, 248, 0.85) 40deg, rgba(34, 211, 238, 0.5) 68deg, rgba(56, 189, 248, 0) 108deg, rgba(56, 189, 248, 0) 165deg, rgba(139, 92, 246, 0.85) 205deg, rgba(236, 72, 153, 0.45) 230deg, rgba(139, 92, 246, 0) 270deg, rgba(56, 189, 248, 0) 360deg); animation: holoSpin 4.6s linear infinite; }
+.holo-inner { background: linear-gradient(180deg, rgba(12, 18, 38, 0.96), rgba(7, 11, 24, 0.97)); }
+.holo-inner::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; opacity: var(--glare, 0); transition: opacity 0.3s ease; background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 50%), rgba(186, 230, 253, 0.14), rgba(56, 189, 248, 0.05) 35%, transparent 62%); mix-blend-mode: screen; }
+@media (min-width: 901px) { .script-showcase-card { grid-template-columns: 300px 1fr; } }
+
+.showcase-banner-img { animation: v4KenBurns 16s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+@keyframes v4KenBurns { from { transform: scale(1.02); } to { transform: scale(1.14) translateY(-6px); } }
+.showcase-banner-side::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(7, 11, 24, 0.92) 0%, rgba(7, 11, 24, 0.04) 52%), linear-gradient(90deg, rgba(7, 11, 24, 0.5), transparent 22%, transparent 78%, rgba(7, 11, 24, 0.5)); }
+.showcase-status-badge { background: rgba(34, 197, 94, 0.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 20px -6px rgba(34, 197, 94, 0.55), inset 0 0 12px rgba(34, 197, 94, 0.1); z-index: 2; }
+
+.showcase-details-side { padding: 30px 34px; gap: 17px; }
+.showcase-title { font-size: 1.72rem; letter-spacing: -0.02em; background: linear-gradient(120deg, #ffffff 25%, #bae6fd 65%, #a5b4fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 2px 16px rgba(56, 189, 248, 0.25)); }
+.showcase-meta-tag { background: rgba(56, 189, 248, 0.12); border-color: rgba(125, 211, 252, 0.42); box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.08); }
+.showcase-desc { color: #a8b6cc; }
+
+.code-shell { position: relative; border-radius: 12px; background: #04060f; border: 1px solid rgba(125, 211, 252, 0.2); overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 26px -18px rgba(0, 0, 0, 0.85); }
+.code-shell-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(125, 211, 252, 0.12); }
+.code-dots { display: flex; gap: 6px; }
+.code-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; }
+.code-dots i:nth-child(1) { background: #f87171; }
+.code-dots i:nth-child(2) { background: #fbbf24; }
+.code-dots i:nth-child(3) { background: #34d399; }
+.code-lang { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.22em; color: #7dd3fc; opacity: 0.85; direction: ltr; }
+.code-shell .showcase-code-box { border: none; border-radius: 0; background: transparent; margin: 0; padding: 13px 16px; max-height: 122px; direction: ltr; text-align: left; unicode-bidi: plaintext; }
+.showcase-code-box::before { content: "$ "; color: #38bdf8; opacity: 0.9; }
+
+.showcase-actions { gap: 14px; }
+.showcase-copy-btn { background: linear-gradient(135deg, #0ea5e9, #22d3ee 46%, #6366f1 118%); color: #03131f; box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.45); letter-spacing: -0.01em; transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), background 0.3s ease; }
+.showcase-copy-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%); transform: translateX(-140%); animation: v4BtnShine 3.8s ease-in-out infinite; pointer-events: none; }
+.showcase-copy-btn:hover { transform: translateY(-3px); background: linear-gradient(135deg, #38bdf8, #22d3ee 46%, #818cf8 118%); box-shadow: 0 18px 44px -10px rgba(56, 189, 248, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+.showcase-copy-btn.v4-copied { background: linear-gradient(135deg, #16a34a, #22c55e 50%, #4ade80); box-shadow: 0 0 38px rgba(34, 197, 94, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+.showcase-discord-btn { background: rgba(88, 101, 242, 0.16); border-color: rgba(129, 140, 248, 0.45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+
+/* 9) التفاعل والتعليقات */
+.engage-panel { background: linear-gradient(180deg, rgba(10, 15, 30, 0.55), rgba(4, 6, 15, 0.92)); border-top-color: rgba(125, 211, 252, 0.15); }
+.engage-btn, .engage-chip { background: rgba(255, 255, 255, 0.045); border-color: rgba(125, 211, 252, 0.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.engage-btn:hover { box-shadow: 0 10px 24px -14px rgba(56, 189, 248, 0.7); }
+.like-btn.liked { box-shadow: 0 0 24px -8px rgba(244, 114, 182, 0.65); }
+.engage-chip { box-shadow: inset 0 0 16px rgba(56, 189, 248, 0.06); }
+.engage-live-tag { text-shadow: 0 0 12px rgba(34, 197, 94, 0.55); }
+.comment-item { background: rgba(255, 255, 255, 0.035); border-color: rgba(255, 255, 255, 0.06); border-radius: 14px; transition: border-color 0.25s ease, background 0.25s ease; }
+.comment-item:hover { border-color: rgba(125, 211, 252, 0.22); background: rgba(56, 189, 248, 0.045); }
+
+/* 10) الأكثر نسخاً */
+.section-main-title [data-i18n] { background: linear-gradient(120deg, #ffffff 25%, #bae6fd 60%, #a5b4fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 4px 22px rgba(56, 189, 248, 0.25)); }
+.top-item { background: linear-gradient(135deg, rgba(14, 21, 42, 0.93), rgba(9, 14, 30, 0.93)); padding: 14px 20px; border-color: rgba(125, 211, 252, 0.15); }
+.top-item:nth-child(1) { border-color: rgba(251, 191, 36, 0.4); background: linear-gradient(135deg, rgba(52, 40, 12, 0.5), rgba(12, 17, 34, 0.95)); box-shadow: 0 16px 40px -24px rgba(251, 191, 36, 0.45); }
+.top-item:nth-child(1):hover { border-color: rgba(251, 191, 36, 0.7); box-shadow: 0 14px 34px -12px rgba(251, 191, 36, 0.35); }
+.top-item:nth-child(2) { border-color: rgba(203, 213, 225, 0.28); }
+.top-item:nth-child(3) { border-color: rgba(217, 119, 6, 0.32); }
+.top-bar { height: 7px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); }
+.top-bar-fill { background: linear-gradient(90deg, #0284c7, #38bdf8, #a5b4fc, #38bdf8); background-size: 220% 100%; animation: v4BarFlow 2.6s linear infinite; box-shadow: 0 0 14px rgba(56, 189, 248, 0.55); }
+@keyframes v4BarFlow { from { background-position: 0% 0; } to { background-position: 200% 0; } }
+.top-img { border-color: rgba(125, 211, 252, 0.28); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.8); }
+
+/* 11) كروت الإدارة */
+.owner-hud-card { background: linear-gradient(160deg, rgba(17, 25, 50, 0.92), rgba(8, 12, 26, 0.95)); border-color: rgba(125, 211, 252, 0.18); box-shadow: 0 22px 48px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 0 25px rgba(56, 189, 248, 0.04); overflow: hidden; }
+.owner-hud-card:hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 26px 54px -24px rgba(0, 0, 0, 0.8), 0 0 40px -12px rgba(56, 189, 248, 0.45), inset 0 0 35px rgba(56, 189, 248, 0.08); }
+.owner-hud-avatar-img { box-shadow: 0 0 28px rgba(56, 189, 248, 0.5); }
+.tier-member-card { background: linear-gradient(135deg, rgba(14, 21, 42, 0.93), rgba(9, 14, 30, 0.93)); }
+.tier-member-card:hover { box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.55), 0 0 24px -6px rgba(56, 189, 248, 0.2); }
+.section-sub-title { color: #8fa0b8; }
+footer { border-top: 1px solid transparent; border-image: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.5), rgba(139, 92, 246, 0.5), transparent) 1; background: linear-gradient(180deg, transparent, rgba(4, 7, 18, 0.65)); }
+
+/* 12) التوست + شاشة البداية + الريبل + زر العودة للأعلى */
+.toast-notice { background: rgba(10, 16, 34, 0.94); border-color: rgba(125, 211, 252, 0.55); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 28px -4px rgba(56, 189, 248, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.intro-screen { background: radial-gradient(ellipse at 50% 38%, #0a1634 0%, #050711 72%); }
+.intro-title { font-size: 1.85rem; letter-spacing: -0.02em; background: linear-gradient(110deg, #ffffff 20%, #7dd3fc 52%, #c4b5fd 85%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.v4-ripple { position: absolute; border-radius: 50%; pointer-events: none; z-index: 3; background: radial-gradient(circle, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 65%); transform: scale(0); animation: v4Ripple 0.65s ease-out forwards; }
+@keyframes v4Ripple { to { transform: scale(1); opacity: 0; } }
+
+.showcase-copy-btn, .comment-send-btn, .platform-choice-btn, .sub-role-btn, .engage-btn, .discord-join-nav-btn, .showcase-discord-btn, .hero-cta, .lang-switch button { position: relative; overflow: hidden; }
+
+.v4-top-btn { position: fixed; left: 22px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; z-index: 1200; display: grid; place-items: center; background: linear-gradient(180deg, rgba(13, 20, 40, 0.92), rgba(6, 10, 22, 0.96)); color: #bae6fd; opacity: 0; transform: translateY(14px) scale(0.9); pointer-events: none; transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), color 0.2s ease, box-shadow 0.25s ease; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55); }
+.v4-top-btn::before { content: ""; position: absolute; inset: -4px; border-radius: 50%; background: conic-gradient(#38bdf8 calc(var(--p, 0) * 360deg), rgba(125, 211, 252, 0.14) 0); -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 3px)); pointer-events: none; }
+.v4-top-btn.show { opacity: 1; transform: none; pointer-events: auto; }
+.v4-top-btn:hover { color: #ffffff; box-shadow: 0 0 26px rgba(56, 189, 248, 0.5), 0 10px 30px rgba(0, 0, 0, 0.55); }
+
+/* 13) سبوت لايت يتبع المؤشر على الكروت */
+.owner-hud-card, .tier-member-card, .top-item, .discord-live-strip { --mx: 50%; --my: 50%; }
+.owner-hud-card::after, .tier-member-card::after, .top-item::before, .discord-live-strip::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 0.35s ease; background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.16), transparent 65%); }
+.owner-hud-card:hover::after, .tier-member-card:hover::after, .top-item:hover::before, .discord-live-strip:hover::after { opacity: 1; }
+.owner-hud-card > *:not(.hud-corner), .tier-member-card > *, .top-item > *, .discord-live-strip > * { position: relative; z-index: 1; }
+
+/* 14) استجابة الجوال */
+@media (max-width: 900px) { .showcase-title { font-size: 1.5rem; } }
+@media (max-width: 640px) {
+  .hero-clean { padding: 30px 14px 18px; }
+  .hero-subtitle-clean { font-size: 1rem; }
+  .hero-cta-row { gap: 10px; margin-top: 20px; }
+  .hero-cta { padding: 11px 18px; font-size: 0.9rem; border-radius: 12px; }
+  .hero-chips { gap: 7px; margin-top: 16px; }
+  .hero-chip { font-size: 0.72rem; padding: 6px 11px; }
+  .v4-orb { filter: blur(50px); opacity: 0.45; }
+  .v4-grid-floor { height: 34vh; opacity: 0.4; }
+  .map-select-card { height: 108px; border-radius: 13px; }
+  .map-select-card .active-tick { width: 21px; height: 21px; top: 7px; }
+  [dir="rtl"] .map-select-card .active-tick { left: 7px; }
+  .showcase-details-side { padding: 20px 15px; }
+  .showcase-title { font-size: 1.32rem; }
+  .code-shell .showcase-code-box { font-size: 0.76rem; max-height: 150px; padding: 12px 13px; }
+  .top-item { padding: 10px 12px; }
+  .v4-top-btn { width: 42px; height: 42px; left: 14px; bottom: 18px; }
+}
+@media (max-width: 400px) { .map-select-card { height: 98px; } }
+
+/* 15) تقليل الحركة */
+@media (prefers-reduced-motion: reduce) {
+  .v4-orb, .v4-grid-floor::before, .hero-aura::before, .hero-aura::after, .hero-badge::after, .hero-cta-primary::after, .showcase-copy-btn::after, .showcase-banner-img, .top-bar-fill, .live-strip-dot::after, .dot-online::after, .brand-text, .hero-clean .glitch-title, .nav-steps-container.rv-in .map-select-card { animation: none !important; }
+  .v4-noise, .v4-cursor-glow, .v4-ripple { display: none; }
+}
+
 </style>
 </head>
 <body>
@@ -2148,6 +2385,12 @@ footer {
 <div class="bg-deep-space"></div>
 <div class="bg-grid-frost"></div>
 <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<!-- v4.0: طبقات خلفية النيبولا (أورورا + شبكة أفقية + فينييت + حبيبات) -->
+<div class="v4-aurora" aria-hidden="true"><span class="v4-orb v4-orb-1"></span><span class="v4-orb v4-orb-2"></span><span class="v4-orb v4-orb-3"></span></div>
+<div class="v4-grid-floor" aria-hidden="true"></div>
+<div class="v4-vignette" aria-hidden="true"></div>
+<div class="v4-noise" aria-hidden="true"></div>
 
 <!-- شريط تقدم التمرير -->
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
@@ -2230,11 +2473,29 @@ footer {
   </div>
 </header>
 
-<!-- ===== قسم الهيرو المنظم والنظيف (بدون الجملة الطويلة المحذوفة) ===== -->
+<!-- ===== قسم الهيرو المنظم والنظيف (v4: عنوان متوهج + أزرار CTA + شرائح مميزات) ===== -->
 <section class="hero-clean">
+  <div class="hero-aura" aria-hidden="true"></div>
   <div class="hero-badge">❄️ THE OFFICIAL SCRIPT HUB</div>
   <h1 class="glitch-title" data-text="Secrit Script" data-i18n="heroTitle">Secrit Script</h1>
   <p class="hero-subtitle-clean"><span id="heroTyped"></span><span class="type-caret" id="heroCaret" aria-hidden="true"></span></p>
+  <div class="hero-cta-row">
+    <a href="#mapsGrid" class="hero-cta hero-cta-primary" id="heroExploreBtn">
+      <span>🚀</span>
+      <span data-i18n="heroExplore">استكشف السكربتات</span>
+    </a>
+    <a href="https://discord.gg/jFkxDEfZxC" target="_blank" rel="noopener" class="hero-cta hero-cta-ghost">
+      <svg width="18" height="14" viewBox="0 0 24 18" fill="currentColor" aria-hidden="true">
+        <path d="M20.317 1.492a19.78 19.78 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 1.492a.07.07 0 0 0-.032.027C.533 6.136-.32 10.665.099 15.15a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 12.278c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+      </svg>
+      <span data-i18n="joinBtn">انضم للديسكورد</span>
+    </a>
+  </div>
+  <div class="hero-chips">
+    <span class="hero-chip"><i>⚡</i><span data-i18n="heroChip1">تحديث مستمر 2026</span></span>
+    <span class="hero-chip"><i>🛡️</i><span data-i18n="heroChip2">آمن وبدون كراش</span></span>
+    <span class="hero-chip"><i>📱</i><span data-i18n="heroChip3">يدعم PC والجوال</span></span>
+  </div>
 </section>
 
 <!-- ===== المحتوى الرئيسي ===== -->
@@ -2404,8 +2665,14 @@ footer {
 
         <p class="showcase-desc" id="showcaseDesc">سكربت المجرمين الرسمي لماب San Diego V7: يشمل سرقات أوتوماتيكية، أسلحة، طيران، وسرعة فائقة بدون كراش.</p>
 
-        <!-- صندوق كود اللود سترينج -->
-        <div class="showcase-code-box" id="showcaseCode">loadstring(game:HttpGet("https://pastefy.app/qEVjHWmM/raw"))()</div>
+        <!-- صندوق كود اللود سترينج (v4: شل بطرفية مع أزرار ونافذة LUA) -->
+        <div class="code-shell">
+          <div class="code-shell-head">
+            <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="code-lang">LUA • LOADSTRING</span>
+          </div>
+          <div class="showcase-code-box" id="showcaseCode">loadstring(game:HttpGet("https://pastefy.app/qEVjHWmM/raw"))()</div>
+        </div>
 
         <!-- أزرار الإجراءات مع زر النسخ البارز جداً والمميز -->
         <div class="showcase-actions">
@@ -2642,8 +2909,13 @@ footer {
 
 <!-- الفوتر -->
 <footer>
-  <p>© <span id="yearVal">2026</span> Secrit Script. <span data-i18n="rights">جميع الحقوق محفوظة لمجتمع Secrit Script.</span> <span class="footer-ver">v3.0</span></p>
+  <p>© <span id="yearVal">2026</span> Secrit Script. <span data-i18n="rights">جميع الحقوق محفوظة لمجتمع Secrit Script.</span> <span class="footer-ver">v4.0</span></p>
 </footer>
+
+<!-- زر العودة إلى الأعلى مع حلقة تقدم التمرير (v4) -->
+<button class="v4-top-btn" id="v4TopBtn" type="button" aria-label="العودة إلى الأعلى" title="العودة إلى الأعلى">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
 
 <!-- إشعار النسخ -->
 <div class="toast-notice" id="toastBox">
@@ -2657,6 +2929,10 @@ var I18N = {
   ar: {
     joinBtn: "انضم للديسكورد",
     heroTitle: "Secrit Script",
+    heroExplore: "استكشف السكربتات",
+    heroChip1: "تحديث مستمر 2026",
+    heroChip2: "آمن وبدون كراش",
+    heroChip3: "يدعم PC والجوال",
     step1: "1. اختر الماب المطلوب:",
     step2: "2. اختر المنصة ونوع السكربت:",
     choicePc: "كمبيوتر (PC)",
@@ -2703,6 +2979,10 @@ var I18N = {
   en: {
     joinBtn: "Join Discord",
     heroTitle: "Secrit Script",
+    heroExplore: "Explore Scripts",
+    heroChip1: "Always Updated 2026",
+    heroChip2: "Safe & Crash-Free",
+    heroChip3: "PC & Mobile Ready",
     step1: "1. Select Game / Map:",
     step2: "2. Select Platform & Version:",
     choicePc: "PC Version",
@@ -3647,7 +3927,9 @@ setInterval(fetchDiscordStats, 12000);
   }
 
   function timeAgo(ts) {
-    var diff = Math.max(0, Date.now() - (Number(ts) || 0));
+    var num = Number(ts);
+    if (!isFinite(num) || num <= 0) return lang === 'ar' ? 'منذ قليل' : 'recently';
+    var diff = Math.max(0, Date.now() - num);
     var m = Math.floor(diff / 60000);
     var h = Math.floor(diff / 3600000);
     var d = Math.floor(diff / 86400000);
@@ -3655,7 +3937,7 @@ setInterval(fetchDiscordStats, 12000);
     if (m < 60) return lang === 'ar' ? 'قبل ' + m + ' د' : m + 'm ago';
     if (h < 24) return lang === 'ar' ? 'قبل ' + h + ' س' : h + 'h ago';
     if (d < 7) return lang === 'ar' ? 'قبل ' + d + ' يوم' : d + 'd ago';
-    return new Date(ts).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US');
+    return new Date(num).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US');
   }
 
   function commentsSig(list) {
@@ -4481,6 +4763,154 @@ setInterval(fetchDiscordStats, 12000);
     }
   });
   try { boot(); } catch (e) {}
+})();
+</script>
+
+<script>
+/* ========================================================
+   SECRIT SCRIPT v4.0 — "NEBULA" — محرك الحركة والتفاعلات المتقدمة
+   مستقل بالكامل: أي خطأ هنا لا يؤثر على باقي الموقع
+   ======================================================== */
+(function () {
+  'use strict';
+  if (!document.body) return;
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var fine = !!(window.matchMedia && window.matchMedia('(pointer: fine)').matches);
+  var root = document.documentElement;
+
+  /* ---------- 1) حالة التمرير: هيدر منكمش + تقدم + زر أعلى + بارالاكس ---------- */
+  var header = document.querySelector('.header-nav');
+  var topBtn = document.getElementById('v4TopBtn');
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.pageYOffset || root.scrollTop || 0;
+    if (header) header.classList.toggle('scrolled', y > 24);
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    if (topBtn) {
+      topBtn.classList.toggle('show', y > 480);
+      topBtn.style.setProperty('--p', p.toFixed(4));
+    }
+    root.style.setProperty('--v4-scroll', y.toFixed(1));
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(onScroll);
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(onScroll);
+  }, { passive: true });
+  onScroll();
+  if (topBtn) {
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- 2) زر استكشاف السكربتات: تمرير سلس مع مراعاة الهيدر ---------- */
+  var exploreBtn = document.getElementById('heroExploreBtn');
+  if (exploreBtn) {
+    exploreBtn.addEventListener('click', function (e) {
+      var target = document.querySelector('.nav-steps-container');
+      if (!target) return;
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || root.scrollTop || 0) - 76;
+      window.scrollTo({ top: Math.max(0, top), behavior: reduced ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- 3) هالة تتبع المؤشر (شاشات الكمبيوتر فقط) ---------- */
+  if (fine && !reduced) {
+    var glow = document.createElement('div');
+    glow.className = 'v4-cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+    var gx = window.innerWidth / 2, gy = window.innerHeight / 2;
+    var tx = gx, ty = gy, glowRaf = null;
+    function glowStep() {
+      glowRaf = null;
+      gx += (tx - gx) * 0.14;
+      gy += (ty - gy) * 0.14;
+      glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - gx) > 0.4 || Math.abs(ty - gy) > 0.4) {
+        glowRaf = requestAnimationFrame(glowStep);
+      }
+    }
+    document.addEventListener('mousemove', function (e) {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (glow.style.opacity !== '1') glow.style.opacity = '1';
+      if (!glowRaf) glowRaf = requestAnimationFrame(glowStep);
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
+  }
+
+  /* ---------- 4) سبوت لايت يتبع المؤشر على الكروت ---------- */
+  if (fine && !reduced) {
+    var spots = document.querySelectorAll('.owner-hud-card, .tier-member-card, .top-item, .discord-live-strip');
+    Array.prototype.forEach.call(spots, function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      }, { passive: true });
+    });
+  }
+
+  /* ---------- 5) لمعان الهولوغرام على كرت السكربت (فوق الميلان ثلاثي الأبعاد) ---------- */
+  var tiltZone = document.querySelector('.tilt-zone');
+  var holoInner = document.querySelector('.holo-inner');
+  if (tiltZone && holoInner && fine && !reduced) {
+    tiltZone.addEventListener('pointermove', function (e) {
+      var r = tiltZone.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      holoInner.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+      holoInner.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+      holoInner.style.setProperty('--glare', '1');
+    }, { passive: true });
+    tiltZone.addEventListener('pointerleave', function () {
+      holoInner.style.setProperty('--glare', '0');
+    }, { passive: true });
+  }
+
+  /* ---------- 6) تأثير الريبل عند الضغط على الأزرار ---------- */
+  var rippleSel = '.showcase-copy-btn, .comment-send-btn, .platform-choice-btn, .sub-role-btn, .engage-btn, .discord-join-nav-btn, .showcase-discord-btn, .hero-cta, .lang-switch button';
+  document.addEventListener('pointerdown', function (e) {
+    if (reduced || !e.target || !e.target.closest) return;
+    var t = e.target.closest(rippleSel);
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var size = Math.max(r.width, r.height) * 2.3;
+    var span = document.createElement('span');
+    span.className = 'v4-ripple';
+    span.style.width = size + 'px';
+    span.style.height = size + 'px';
+    span.style.left = (e.clientX - r.left - size / 2) + 'px';
+    span.style.top = (e.clientY - r.top - size / 2) + 'px';
+    t.appendChild(span);
+    setTimeout(function () {
+      if (span.parentNode) span.parentNode.removeChild(span);
+    }, 680);
+  }, { passive: true });
+
+  /* ---------- 7) زر النسخ: حالة نجاح خضراء متوهجة ---------- */
+  var copyBtn = document.getElementById('showcaseCopyBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      copyBtn.classList.remove('v4-copied');
+      void copyBtn.offsetWidth;
+      copyBtn.classList.add('v4-copied');
+      setTimeout(function () { copyBtn.classList.remove('v4-copied'); }, 1700);
+    });
+  }
 })();
 </script>
 </body>
