@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T20:10:25Z",
+  "updatedAt": "2026-12-25T00:14:04Z",
   "users": {
     "1490673056128041142": {
       "id": "1490673056128041142",
@@ -9,7 +9,7 @@
       "avatar": "69bad01b01a4efa14600232c1c2272a2",
       "banner_color": "#450505",
       "avatar_url": "https://cdn.discordapp.com/avatars/1490673056128041142/69bad01b01a4efa14600232c1c2272a2.webp?size=256",
-      "updatedAt": "2026-12-24T20:10:23Z"
+      "updatedAt": "2026-12-25T00:14:03Z"
     },
     "1279506917554917427": {
       "id": "1279506917554917427",
@@ -19,7 +19,7 @@
       "avatar": "ddabf5e8b72e39d3835e08cfb7ab10f2",
       "banner_color": "#000000",
       "avatar_url": "https://cdn.discordapp.com/avatars/1279506917554917427/ddabf5e8b72e39d3835e08cfb7ab10f2.webp?size=256",
-      "updatedAt": "2026-12-24T20:10:23Z"
+      "updatedAt": "2026-12-25T00:14:04Z"
     },
     "878199882039586826": {
       "id": "878199882039586826",
@@ -29,7 +29,7 @@
       "avatar": "fc87bcf26de99f6f43471b73fa6216d0",
       "banner_color": "#000000",
       "avatar_url": "https://cdn.discordapp.com/avatars/878199882039586826/fc87bcf26de99f6f43471b73fa6216d0.webp?size=256",
-      "updatedAt": "2026-12-24T20:10:24Z"
+      "updatedAt": "2026-12-25T00:14:04Z"
     },
     "1197283665403711719": {
       "id": "1197283665403711719",
@@ -39,7 +39,7 @@
       "avatar": "3e266d455da0a09ff00351cc2e28996f",
       "banner_color": "#000000",
       "avatar_url": "https://cdn.discordapp.com/avatars/1197283665403711719/3e266d455da0a09ff00351cc2e28996f.webp?size=256",
-      "updatedAt": "2026-12-24T20:10:24Z"
+      "updatedAt": "2026-12-25T00:14:04Z"
     },
     "1415134471816085726": {
       "id": "1415134471816085726",
@@ -49,7 +49,7 @@
       "avatar": "bcd191899462fccc6d08c66a0a5d22c3",
       "banner_color": "",
       "avatar_url": "https://cdn.discordapp.com/avatars/1415134471816085726/bcd191899462fccc6d08c66a0a5d22c3.webp?size=256",
-      "updatedAt": "2026-12-24T20:10:24Z"
+      "updatedAt": "2026-12-25T00:14:04Z"
     },
     "1170440178163269645": {
       "id": "1170440178163269645",
@@ -59,7 +59,7 @@
       "avatar": "0ef54e6c48c64474e36e82759673bd24",
       "banner_color": "#9cc6eb",
       "avatar_url": "https://cdn.discordapp.com/avatars/1170440178163269645/0ef54e6c48c64474e36e82759673bd24.webp?size=256",
-      "updatedAt": "2026-12-24T20:10:24Z"
+      "updatedAt": "2026-12-25T00:14:04Z"
     }
   }
 }
